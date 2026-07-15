@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-base text-white font-sans antialiased;
+    /* Sticky player height — pages pad their bottom by this. */
+    --player-h: 88px;
+  }
+
+  /* Dark, unobtrusive scrollbars to match the theme */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-white/10;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-white/20;
+  }
+
+  /* Visible focus for keyboard users only */
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-base;
+  }
+
+  ::selection {
+    @apply bg-brand/40 text-white;
+  }
+}
+
+@layer components {
+  /* Frosted panel used by the player, modals and the sticky topbar */
+  .glass {
+    @apply border border-white/10 bg-white/5 backdrop-blur-xl;
+  }
+
+  .card-surface {
+    @apply rounded-xl bg-card p-4 transition-colors duration-300 hover:bg-elevated;
+  }
+
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full
+           font-semibold transition-all duration-200 disabled:cursor-not-allowed
+           disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-black hover:bg-brand-accent hover:scale-[1.03] active:scale-95;
+  }
+  .btn-ghost {
+    @apply btn border border-white/20 text-white hover:border-white hover:bg-white/5;
+  }
+
+  .input {
+    @apply w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white
+           placeholder:text-subtle focus:border-brand focus:outline-none focus:ring-1
+           focus:ring-brand;
+  }
+
+  /* Truncate to N lines */
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Section heading with the brand underline */
+  .heading {
+    @apply text-2xl font-bold tracking-tight md:text-3xl;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand via-brand-accent to-emerald-300 bg-clip-text text-transparent;
+  }
+
+  /* Fades the bottom of a scroll area into the background */
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+
+  /* Native range input restyled for the seek/volume sliders */
+  .range-brand {
+    @apply h-1 w-full cursor-pointer appearance-none rounded-full bg-white/20;
+  }
+  .range-brand::-webkit-slider-thumb {
+    @apply h-3 w-3 appearance-none rounded-full bg-white opacity-0 transition-opacity;
+  }
+  .range-brand:hover::-webkit-slider-thumb {
+    @apply opacity-100;
+  }
+  .range-brand::-moz-range-thumb {
+    @apply h-3 w-3 rounded-full border-0 bg-white;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

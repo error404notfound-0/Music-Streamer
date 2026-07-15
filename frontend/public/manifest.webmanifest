@@ -1,0 +1,12 @@
+{
+  "name": "Music Stream",
+  "short_name": "MusicStream",
+  "description": "Stream millions of songs, build playlists and discover new artists.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#121212",
+  "theme_color": "#1DB954",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
